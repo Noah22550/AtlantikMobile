@@ -17,7 +17,7 @@ import com.example.atlantik.ecrans.EcranAccueil
 import com.example.atlantik.ecrans.ListeReservation
 import com.example.atlantik.navigation.Destination
 import com.example.atlantik.ui.theme.AtlantikTheme
-import com.example.atlantik.viewModel.TraverseeViewModel
+import com.example.atlantik.viewModel.ReservationViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val navController = rememberNavController()
-                    val traverseeViewModel: TraverseeViewModel = viewModel()
+                    val reservationViewModel: ReservationViewModel = viewModel()
                     NavHost(
                         navController = navController,
                         startDestination = Destination.Accueil.route
@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(Destination.Liste.route) {
                             ListeReservation(
-                                viewModel = traverseeViewModel,
+                                viewModel = reservationViewModel,
                                 retourAccueil = { navController.popBackStack() }
                             )
                         }

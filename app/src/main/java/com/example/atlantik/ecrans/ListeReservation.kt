@@ -14,16 +14,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.atlantik.viewModel.TraverseeViewModel
-import com.example.atlantik.models.Traversee
+import com.example.atlantik.viewModel.ReservationViewModel
+import com.example.atlantik.models.Reservation
 import androidx.compose.foundation.lazy.items
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ListeReservation(viewModel: TraverseeViewModel,
+fun ListeReservation(viewModel: ReservationViewModel,
                      retourAccueil: () -> Unit) {
-    val traversees by viewModel.Traversee.collectAsState()
+    val reservations by viewModel.reservations.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     var presses by remember { mutableIntStateOf(0) }
 
@@ -62,7 +62,7 @@ fun ListeReservation(viewModel: TraverseeViewModel,
                 Text(text = "Retour à l'accueil")
             }
             Spacer(modifier = Modifier.height(16.dp))
-            Text(text = "Liste de mes traversées", style = MaterialTheme.typography.titleLarge)
+            Text(text = "Liste de mes réservations", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(8.dp))
             if (isLoading) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -70,7 +70,7 @@ fun ListeReservation(viewModel: TraverseeViewModel,
                 }
             } else {
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(traversees) { traversee ->
+                    items(reservations) { reservation ->
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -78,11 +78,11 @@ fun ListeReservation(viewModel: TraverseeViewModel,
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = "Traversée n° ${traversee.noTraversee}",
+                                    text = "Réservation n° ${reservation.noReservation}",
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text(text = "Date : ${traversee.dateHeureDepart}")
+                                Text(text = "Prix : ${reservation.montantTotal} €")
                             }
                         }
                     }

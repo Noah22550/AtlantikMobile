@@ -2,7 +2,7 @@ package com.example.atlantik.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.atlantik.models.Traversee
+import com.example.atlantik.models.Reservation
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.engine.cio.*
@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import okhttp3.internal.notifyAll
 
-class TraverseeViewModel : ViewModel() {
+class ReservationViewModel : ViewModel() {
 
 
     // client HTTP initialisé lors de sa première utilisation (lazy : évite blocage au lancement App)
@@ -32,20 +32,20 @@ class TraverseeViewModel : ViewModel() {
             }
         }
     }
-    private val _Traversee = MutableStateFlow<List<Traversee>>(emptyList())
-    val Traversee: StateFlow<List<Traversee>> = _Traversee.asStateFlow()
+    private val _reservations = MutableStateFlow<List<Reservation>>(emptyList())
+    val reservations: StateFlow<List<Reservation>> = _reservations.asStateFlow()
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
     init {
-        chargerTraversee()
+        chargerReservation()
     }
 
-    fun chargerTraversee() {
+    fun chargerReservation() {
         viewModelScope.launch {
             _isLoading.value = true // chargement en cours = vrai
             try {
-                val resultat: List<Traversee> = httpClient.get("http://10.0.2.2:8080/traversee").body()
-                _Traversee.value = resultat
+                val resultat: List<Reservation> = httpClient.get("http://10.0.2.2:8080/traversee").body()
+                _reservations.value = resultat
             } catch (e: Exception) {
                 e.printStackTrace()
             } finally {
