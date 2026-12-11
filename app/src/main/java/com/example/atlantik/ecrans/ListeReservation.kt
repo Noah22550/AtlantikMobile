@@ -1,25 +1,30 @@
 package com.example.atlantik.ecrans
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.atlantik.MainActivity
+import com.example.atlantik.viewModel.TraverseeViewModel
+import com.example.atlantik.models.Traversee
+import androidx.compose.foundation.lazy.items
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ListeReservation(surClicProduit: (MainActivity.Reservation) -> Unit,
+fun ListeReservation(viewModel: TraverseeViewModel,
                      retourAccueil: () -> Unit) {
+    val traversees by viewModel.Traversee.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
     var presses by remember { mutableIntStateOf(0) }
 
     Scaffold(
@@ -46,20 +51,43 @@ fun ListeReservation(surClicProduit: (MainActivity.Reservation) -> Unit,
                 )
             }
         },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { presses++ }) {
-                Icon(imageVector = Icons.Filled.Add, contentDescription = "Ajouter")
-            }
-        }
     ) { innerPadding ->
         Column(
-            modifier = Modifier.padding(innerPadding),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
         ) {
-            Text(
-                modifier = Modifier.padding(8.dp),
-                text = "You have pressed the floating action button $presses times."
-            )
+            Button(onClick = retourAccueil) {
+                Text(text = "Retour à l'accueil")
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(text = "Liste de mes traversées", style = MaterialTheme.typography.titleLarge)
+            Spacer(modifier = Modifier.height(8.dp))
+            if (isLoading) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            } else {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    items(traversees) { traversee ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Text(
+                                    text = "Traversée n° ${traversee.noTraversee}",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(text = "Date : ${traversee.dateHeureDepart}")
+                            }
+                        }
+                    }
+                }
+            }
+            }
         }
     }
-}
