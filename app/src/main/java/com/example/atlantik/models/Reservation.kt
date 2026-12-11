@@ -7,18 +7,18 @@ import kotlinx.serialization.Serializable
 data class Reservation(
     @SerialName("NORESERVATION")
     val noReservation: Int,
-    @SerialName("NOTRAVERSEE")
-    val noTraversee: Int,
-    @SerialName("NOCLIENT")
-    val noClient: Int,
     @SerialName("DATEHEURE")
     val dateHeure: String,
     @SerialName("MONTANTTOTAL")
     val montantTotal: Double,
     @SerialName("PAYE")
     val paye: Int,
-    @SerialName("MODEREGLEMENT")
-    val modeReglement: String? = null
+    @SerialName("DATEHEUREDEPART")
+    val dateHeureDepart: String,
+    @SerialName("portdepart")
+    val portDepart: String,
+    @SerialName("portarrivee")
+    val portArrivee: String
 ) {
     val estPaye: Boolean
         get() = paye == 1

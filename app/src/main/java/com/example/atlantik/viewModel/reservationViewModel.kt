@@ -44,7 +44,7 @@ class ReservationViewModel : ViewModel() {
         viewModelScope.launch {
             _isLoading.value = true // chargement en cours = vrai
             try {
-                val resultat: List<Reservation> = httpClient.get("http://10.0.2.2:8080/traversee").body()
+                val resultat: List<Reservation> = httpClient.get("http://10.0.2.2:8080/reservation").body()
                 _reservations.value = resultat
             } catch (e: Exception) {
                 e.printStackTrace()

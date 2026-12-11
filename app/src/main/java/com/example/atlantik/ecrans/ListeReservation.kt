@@ -78,7 +78,7 @@ fun ListeReservation(viewModel: ReservationViewModel,
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = "Réservation n° ${reservation.noReservation}",
+                                    text = "Réservation n° ${reservation.noReservation} (${reservation.portDepart} -> ${reservation.portArrivee})",
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -86,7 +86,7 @@ fun ListeReservation(viewModel: ReservationViewModel,
                             }
                         }
                     }
-                }
+                    }
             }
             }
         }
